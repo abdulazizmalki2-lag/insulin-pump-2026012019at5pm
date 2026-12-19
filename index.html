@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل التثقيفي التفاعلي الشامل | مضخة t:slim X2™ و Basal-IQ™ ومنصة Tandem Source™</title>
+  <style>
+    :root {
+      --bg: #f3f7fa;
+      --surface: #ffffff;
+      --surface-alt: #eef4f8;
+      --ink: #0f2336;
+      --muted: #52677a;
+      --border: #d7e3ec;
+
+      /* هوية Tandem البصرية */
+      --tandem-navy: #0a2e52;
+      --tandem-blue: #0077b6;
+      --tandem-teal: #0096a7;
+      --tandem-sky: #e6f4f8;
+
+      /* دلالات الألوان المعتمدة في النظام */
+      --range-green: #16803c;
+      --range-green-bg: #e7f6ec;
+      --warn-orange: #c85a00;
+      --warn-orange-bg: #fff2e6;
+      --alert-red: #b91c1c;
+      --alert-red-bg: #fdecec;
+      --neutral-gray: #64748b;
+      --neutral-gray-bg: #f1f5f9;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 28px rgba(10, 46, 82, 0.07);
+      --shadow-sm: 0 3px 10px rgba(10, 46, 82, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* شريط التنقل العلوي */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 46, 82, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 3px solid var(--tandem-teal);
+      box-shadow: 0 4px 18px rgba(10, 46, 82, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--tandem-teal), #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #bae6fd;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--tandem-teal);
+      color: #fff;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    /* الترويسة التعريفية */
+    .hero {
+      background: linear-gradient(135deg, var(--tandem-navy) 0%, var(--tandem-blue) 62%, var(--tandem-teal) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 1.65rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e0f2fe;
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    /* محاكاة شاشة t:slim X2 المصغرة في الهيرو */
+    .pump-mockup {
+      background: #0b131e;
+      border: 3px solid #334155;
+      border-radius: 22px;
+      padding: 14px;
+      color: #f8fafc;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .pump-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-green { background: rgba(22, 128, 60, 0.25); color: #86efac; }
+    .pill-orange { background: rgba(200, 90, 0, 0.25); color: #fdba74; }
+    .pill-red { background: rgba(185, 28, 28, 0.28); color: #fca5a5; }
+
+    .pump-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .pump-metric-box {
+      background: #132030;
+      border: 1px solid #24364d;
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+
+    .pump-metric-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .pump-metric-box strong {
+      font-size: 1rem;
+      color: #38bdf8;
+    }
+
+    .pump-graph-mini {
+      background: #101b28;
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid #1f3044;
+    }
+
+    .graph-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      padding-top: 8px;
+    }
+
+    .g-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      min-width: 10px;
+    }
+
+    /* الأقسام والكروت */
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 82px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--tandem-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* شريط البحث والفلترة للرموز */
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--tandem-blue);
+      color: var(--tandem-blue);
+    }
+
+    .chip.active {
+      background: var(--tandem-navy);
+      color: #fff;
+      border-color: var(--tandem-navy);
+    }
+
+    .search-input {
+      min-width: 250px;
+      flex: 1;
+      max-width: 360px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--tandem-blue);
+      box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.14);
+    }
+
+    /* جداول الرموز والمواصفات */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--tandem-navy);
+      font-weight: 800;
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f9fcfe;
+    }
+
+    .sym-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--tandem-navy);
+      text-align: center;
+    }
+
+    .sym-orange {
+      background: var(--warn-orange-bg);
+      color: var(--warn-orange);
+      border-color: #fdba74;
+    }
+
+    .sym-red {
+      background: var(--alert-red-bg);
+      color: var(--alert-red);
+      border-color: #fca5a5;
+    }
+
+    .sym-green {
+      background: var(--range-green-bg);
+      color: var(--range-green);
+      border-color: #86efac;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--tandem-sky);
+      color: var(--tandem-blue);
+    }
+
+    /* النماذج والحاسبات التفاعلية */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--tandem-navy);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--tandem-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--tandem-blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--tandem-navy);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--tandem-navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2ecf4;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--tandem-sky);
+      border: 1px solid #bae6fd;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .result-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .result-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .result-item strong {
+      font-size: 1.15rem;
+      color: var(--tandem-navy);
+    }
+
+    /* كروت السلامة والطوارئ */
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list li {
+      position: relative;
+      padding-right: 18px;
+      font-size: 0.92rem;
+    }
+
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      color: var(--tandem-teal);
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+
+    .alert-banner {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-right: 4px solid;
+      font-size: 0.9rem;
+    }
+
+    .alert-banner.danger {
+      background: var(--alert-red-bg);
+      border-color: var(--alert-red);
+      color: #7f1d1d;
+    }
+
+    .alert-banner.warning {
+      background: var(--warn-orange-bg);
+      border-color: var(--warn-orange);
+      color: #7c2d12;
+    }
+
+    .alert-banner.info {
+      background: var(--tandem-sky);
+      border-color: var(--tandem-blue);
+      color: var(--tandem-navy);
+    }
+
+    .emergency-code {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: var(--tandem-navy);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      margin: 0 4px;
+    }
+
+    /* قائمة الأسئلة الشائعة */
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--tandem-navy);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--tandem-teal);
+      font-weight: 800;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* التذييل */
+    footer {
+      margin-top: 34px;
+      background: var(--tandem-navy);
+      color: #e2e8f0;
+      padding: 26px 20px;
+      border-top: 4px solid var(--tandem-teal);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      font-size: 0.88rem;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer-note {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">t:slim</div>
+        <div>
+          <h1>دليل t:slim X2™ و Basal-IQ™ و Tandem Source™</h1>
+          <p>مرجع تثقيفي شامل وأدوات مساعدة للمريض ومقدم الرعاية</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="أقسام الموقع">
+        <a href="#calculators" class="active">الحاسبات</a>
+        <a href="#symbols">الرموز والأيقونات</a>
+        <a href="#basaliq">البرمجة و Basal-IQ™</a>
+        <a href="#safety">السلامة والفحوصات</a>
+        <a href="#emergency">الطوارئ والدعم</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الترويسة -->
+    <section class="hero" style="margin-top: 0;">
+      <div>
+        <div class="hero-tag">محدث وفق أدلة t:slim X2 (mmol/L &amp; mg/dL) و Tandem Source™</div>
+        <h2>كل ما يحتاجه مستخدم مضخة t:slim X2™ في مكان واحد</h2>
+        <p>
+          دليل عملي ومباشر يشمل الرموز الرسمية، مؤشرات الألوان، حدود التنبؤ في تقنية Basal-IQ™،
+          التحويل بين الوحدات الدولية والأمريكية، تداخل الأدوية، الفحوصات الطبية، رموز الطوارئ،
+          وبيانات الدعم الفني في المملكة العربية السعودية.
+        </p>
+      </div>
+
+      <!-- معاينة بصرية لمؤشرات الشاشة -->
+      <div class="pump-mockup" aria-label="نموذج توضيحي لمؤشرات شاشة المضخة">
+        <div class="pump-top-bar">
+          <span>t:slim X2™</span>
+          <span class="pill-status pill-green">● B نشط</span>
+          <span>⚡ 85%</span>
+        </div>
+        <div class="pump-metrics">
+          <div class="pump-metric-box">
+            <span>الخزان</span>
+            <strong>180 u</strong>
+          </div>
+          <div class="pump-metric-box">
+            <span>الحد المنخفض</span>
+            <strong>3.1 / 55</strong>
+          </div>
+          <div class="pump-metric-box">
+            <span>فعالية الجرعة</span>
+            <strong>5 ساعات</strong>
+          </div>
+        </div>
+        <div class="pump-graph-mini">
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#94a3b8;">
+            <span>نطاق CGM</span>
+            <span style="color:#86efac;">أخضر: ضمن النطاق</span>
+            <span style="color:#fdba74;">برتقالي: مرتفع</span>
+            <span style="color:#fca5a5;">أحمر: منخفض / تعليق</span>
+          </div>
+          <div class="graph-bars">
+            <div class="g-bar" style="height:55%; background:#22c55e;"></div>
+            <div class="g-bar" style="height:68%; background:#22c55e;"></div>
+            <div class="g-bar" style="height:88%; background:#fb923c;"></div>
+            <div class="g-bar" style="height:74%; background:#22c55e;"></div>
+            <div class="g-bar" style="height:45%; background:#22c55e;"></div>
+            <div class="g-bar" style="height:26%; background:#ef4444;"></div>
+            <div class="g-bar" style="height:52%; background:#22c55e;"></div>
+            <div class="g-bar" style="height:62%; background:#22c55e;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. الحاسبات التفاعلية -->
+    <section id="calculators">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧮 الحاسبات التفاعلية السريعة</h2>
+          <p class="section-sub">أدوات مساعدة لتقدير الجرعة، تحويل وحدات السكر، وتقدير تعبئة الخزان والأنبوب</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- حاسبة جرعة الطعام والتصحيح -->
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">حاسبة الجرعة (طعام + تصحيح)</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="carbGrams">إجمالي الكربوهيدرات (غرام)</label>
+              <input type="number" id="carbGrams" min="0" step="1" value="45" />
+            </div>
+            <div class="form-group">
+              <label for="icrValue">نسبة الإنسولين للكربوهيدرات (1 وحدة لكل X غرام)</label>
+              <input type="number" id="icrValue" min="1" step="0.5" value="10" />
+            </div>
+            <div class="form-group">
+              <label for="unitMode">وحدة قياس السكر الحالية</label>
+              <select id="unitMode" onchange="syncBgDefaults()">
+                <option value="mmol">mmol/L (النسخة الدولية)</option>
+                <option value="mgdl">mg/dL (النسخة الأمريكية)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="currentBg">قراءة السكر الحالية</label>
+              <input type="number" id="currentBg" step="0.1" value="10.0" />
+            </div>
+            <div class="form-group">
+              <label for="targetBg">الهدف المطلوب</label>
+              <input type="number" id="targetBg" step="0.1" value="6.1" />
+            </div>
+            <div class="form-group">
+              <label for="isfValue">معامل التصحيح (1 وحدة تخفض بمقدار)</label>
+              <input type="number" id="isfValue" step="0.1" value="2.8" />
+            </div>
+            <div class="form-group">
+              <label for="activeInsulin">الإنسولين النشط (IOB - وحدات)</label>
+              <input type="number" id="activeInsulin" min="0" step="0.05" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="maxBolusCap">الحد الأقصى للجرعة الواحدة (حتى 25u)</label>
+              <input type="number" id="maxBolusCap" min="0.05" max="25" step="0.05" value="10" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calculateBolus()">احسب الجرعة المقترحة</button>
+            <button class="btn btn-secondary" onclick="resetBolus()">إعادة ضبط</button>
+          </div>
+
+          <div class="result-box" id="bolusResult">
+            <strong>النتيجة التقديرية:</strong>
+            <div class="result-grid">
+              <div class="result-item">
+                <small>جرعة الطعام</small>
+                <strong id="resFood">4.50 u</strong>
+              </div>
+              <div class="result-item">
+                <small>جرعة التصحيح</small>
+                <strong id="resCorr">1.39 u</strong>
+              </div>
+              <div class="result-item">
+                <small>الإجمالي بعد IOB</small>
+                <strong id="resTotal">5.90 u</strong>
+              </div>
+            </div>
+            <p id="resNote" style="margin-top:8px; font-size:0.82rem; color:var(--muted);">
+              تنبيه: هذه حاسبة تعليمية وتوضيحية، ويجب الالتزام بالإعدادات المعتمدة من طبيبك المعالج ومراجعة جرعة التصحيح عند استخدام تقنية Basal-IQ™.
+            </p>
+          </div>
+        </div>
+
+        <!-- محول الوحدات وحاسبة تعبئة الخزان والأنبوب -->
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">محول mmol/L ↔ mg/dL وحاسبة التعبئة</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="convMmol">سكر الدم (mmol/L)</label>
+              <input type="number" id="convMmol" step="0.1" value="5.5" oninput="convertFromMmol()" />
+            </div>
+            <div class="form-group">
+              <label for="convMgdl">سكر الدم (mg/dL)</label>
+              <input type="number" id="convMgdl" step="1" value="99" oninput="convertFromMgdl()" />
+            </div>
+          </div>
+
+          <div class="alert-banner info" style="margin-top:8px;">
+            <strong>مرجع سريع لحدود Basal-IQ™ والتنبيهات:</strong><br />
+            • توقع الهبوط خلال 30 دقيقة إلى أقل من <strong>80 mg/dL (4.4 mmol/L)</strong> أو قراءة حالية أقل من <strong>70 mg/dL (3.9 mmol/L)</strong>.<br />
+            • التنبيه المنخفض الثابت: <strong>55 mg/dL (3.1 mmol/L)</strong> | نطاق المستشعر: <strong>40–400 mg/dL (2.2–22.2 mmol/L)</strong>.
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+
+          <h4 style="color:var(--tandem-navy); margin-bottom:10px;">تقدير كمية الخزان والأنبوب (Fill Tubing)</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tubingLen">طول الأنبوب</label>
+              <select id="tubingLen" onchange="calcFill()">
+                <option value="60">60 سم (تعبئة الأنبوب: 15–20 وحدة)</option>
+                <option value="80" selected>80 سم (تعبئة الأنبوب: 20–25 وحدة)</option>
+                <option value="110">110 سم (تعبئة الأنبوب: 25–30 وحدة)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="desiredUnits">الوحدات المطلوبة للتوصيل الفعلي</label>
+              <input type="number" id="desiredUnits" min="0" step="10" value="150" oninput="calcFill()" />
+            </div>
+          </div>
+
+          <div class="result-box" style="margin-top:10px;">
+            <div class="result-grid">
+              <div class="result-item">
+                <small>تعبئة الأنبوب</small>
+                <strong id="fillTubingOut">20–25 u</strong>
+              </div>
+              <div class="result-item">
+                <small>الكمية الموصى بسحبها (+45u)</small>
+                <strong id="fillSyringeOut">195 u</strong>
+              </div>
+            </div>
+            <p style="margin-top:8px; font-size:0.82rem; color:var(--muted);">
+              يُنصح بإضافة نحو <strong>45 وحدة</strong> فوق الكمية المراد توصيلها لتغطية تعبئة الأنبوب والكمية غير القابلة للتوصيل في الخزان.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. موسوعة الرموز والأيقونات الرسمية -->
+    <section id="symbols">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🔣 موسوعة الرموز والأيقونات والمؤشرات اللونية</h2>
+          <p class="section-sub">نفس الرموز والمسميات المعتمدة في شاشة t:slim X2™ ومستشعر CGM ومنصة Tandem Source™</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="controls-bar">
+          <div class="filter-chips" role="group" aria-label="تصفية الرموز">
+            <button class="chip active" onclick="filterSymbols('all', this)">الكل</button>
+            <button class="chip" onclick="filterSymbols('screen', this)">الشاشة والقفل والحالة</button>
+            <button class="chip" onclick="filterSymbols('cgm', this)">مستشعر CGM</button>
+            <button class="chip" onclick="filterSymbols('led', this)">LED والألوان</button>
+            <button class="chip" onclick="filterSymbols('source', this)">تقارير Tandem Source™</button>
+          </div>
+          <input type="search" id="symbolSearch" class="search-input" placeholder="ابحث عن رمز أو كلمة (مثل: Basal-IQ، معايرة، برتقالي، بطارية)..." oninput="renderSymbols()" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px;">الرمز / المؤشر</th>
+                <th style="width:160px;">القسم</th>
+                <th>المعنى والشرح الدقيق</th>
+              </tr>
+            </thead>
+            <tbody id="symbolsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. البرمجة و Basal-IQ™ و Tandem Source™ -->
+    <section id="basaliq">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">⚙️ إعدادات البرمجة وتقنية Basal-IQ™ ومنصة التقارير</h2>
+          <p class="section-sub">القيم الرقمية والحدود التشغيلية المرجعية</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">كيف تعمل Basal-IQ™؟</h3>
+          <ul class="info-list">
+            <li>تعلق توصيل الإنسولين تلقائياً إذا توقعت خلال <strong>30 دقيقة</strong> انخفاض السكر إلى أقل من <strong>80 mg/dL (4.4 mmol/L)</strong>، أو إذا كانت القراءة الحالية أقل من <strong>70 mg/dL (3.9 mmol/L)</strong>.</li>
+            <li>يظهر رمز <strong>S</strong> على الشاشة مع تظليل باللون الأحمر في الرسم البياني أثناء التعليق.</li>
+            <li>الحد الأقصى للتعليق التلقائي: <strong>ساعتان (120 دقيقة)</strong> خلال أي فترة مدتها <strong>ساعتان ونصف (150 دقيقة)</strong>.</li>
+            <li>يُستأنف الإنسولين تلقائياً عند ارتفاع السكر أو انتهاء مدة التعليق، أو يدوياً عند إيقاف الميزة أو تعليق المضخة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">حدود البرمجة والجرعات</h3>
+          <ul class="info-list">
+            <li><strong>الملفات الشخصية:</strong> حتى <strong>6 ملفات شخصية</strong>، وفي كل ملف حتى <strong>16 فترة زمنية</strong>.</li>
+            <li><strong>مدة فعالية الإنسولين:</strong> الافتراضي <strong>5 ساعات</strong>، ويمكن ضبطها بين <strong>ساعتين (2h) و8 ساعات (8h)</strong>.</li>
+            <li><strong>الجرعة (Bolus):</strong> الحد الأدنى <strong>0.05 وحدة</strong>، والحد الأقصى للجرعة الواحدة حتى <strong>25 وحدة</strong> (الافتراضي 10 وحدات).</li>
+            <li><strong>المعدل القاعدي المؤقت (Temp Rate):</strong> من <strong>0% إلى 250%</strong>، ولمدة من <strong>15 دقيقة إلى 72 ساعة</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">منصة Tandem Source™</h3>
+          <ul class="info-list">
+            <li>الرابط الرسمي: <a href="https://source.tandemdiabetes.com" target="_blank" rel="noopener noreferrer">source.tandemdiabetes.com</a> (تنتهي الجلسة تلقائياً بعد 15 دقيقة من عدم النشاط).</li>
+            <li>يُعدّ اليوم مكتملاً في التقارير إذا توافرت <strong>18 ساعة على الأقل</strong> من بيانات الإنسولين القاعدي التراكمية، وأقصى نطاق عرض هو <strong>30 يوماً</strong>.</li>
+            <li>ألوان النطاقات في اليوميات: <strong>برتقالي</strong> (مرتفع)، <strong>أخضر</strong> (ضمن النطاق المستهدف)، <strong>أحمر</strong> (منخفض).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. السلامة والأدوية والفحوصات والسفر -->
+    <section id="safety">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🛡️ السلامة الطبية وتداخل الأدوية والفحوصات والسفر</h2>
+          <p class="section-sub">تنبيهات السلامة المعتمدة لضمان دقة القراءات وحماية الجهاز</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="alert-banner warning">
+            <strong>تداخل الأدوية مع دقة قراءات المستشعر (CGM):</strong>
+          </div>
+          <ul class="info-list">
+            <li><strong>هيدروكسي يوريا (Hydroxyurea):</strong> قد يرفع قراءات <strong>Dexcom G6</strong> بشكل خاطئ أعلى من الحقيقة، مما قد يسبب تقديراً غير دقيق لجرعات الإنسولين أو تفويت هبوط السكر.</li>
+            <li><strong>أسيتامينوفين (Acetaminophen / Tylenol):</strong> قد يرفع قراءات <strong>Dexcom G5</strong> بشكل خاطئ.</li>
+            <li><strong>قاعدة السلامة:</strong> عند الشك في مطابقة القراءة للأعراض أو وجود تداخل دوائي، اعتمد على جهاز قياس سكر الدم بالإصبع (BG meter) قبل اتخاذ قرار الجرعة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="alert-banner danger">
+            <strong>الفحوصات الطبية والسفر والمطارات:</strong>
+          </div>
+          <ul class="info-list">
+            <li><strong>يجب إزالة المضخة وجهاز الإرسال والمستشعر خارج غرفة الفحص</strong> قبل: الأشعة السينية (X-ray)، الأشعة المقطعية (CT)، الرنين المغناطيسي (MRI)، التصوير البوزيتروني (PET)، قسطرة القلب، اختبار الجهد النووي، أو إجراءات أجهزة تنظيم ضربات القلب.</li>
+            <li><strong>لا تتطلب الإزالة</strong> (بحسب الدليل): تخطيط القلب (EKG) ومنظار القولون.</li>
+            <li><strong>المطارات والطيران:</strong> تجنّب تمرير المضخة عبر أجهزة الأشعة السينية الخاصة بالأمتعة أو الماسح الضوئي لكامل الجسم، واطلب تفتيشاً يدوياً/بديلاً. المضخة مصنفة كـ <strong>M-PED</strong> وآمنة على الطائرات التجارية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. الطوارئ والتحقق والدعم الفني في السعودية -->
+    <section id="emergency">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🚨 الطوارئ والاختبارات السريعة والدعم الفني في السعودية</h2>
+          <p class="section-sub">إجراءات سريعة عند نسيان الرمز أو التخزين أو التواصل مع الوكيل المعتمد</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">إجراءات الطوارئ والتحقق من الجهاز</h3>
+          <ul class="info-list">
+            <li>
+              <strong>كود تجاوز رمز الحماية (Override PIN):</strong> في حال نسيان رمز القفل، استخدم الكود الدائم
+              <span class="emergency-code">314159</span> لفتح القفل أو إعادة ضبط الرمز.
+            </li>
+            <li>
+              <strong>إيقاف التشغيل / وضع التخزين (Storage Mode):</strong> صل المضخة بمصدر طاقة، ثم اضغط باستمرار على زر <strong>Screen On / Quick Bolus</strong> لمدة <strong>30 ثانية</strong> حتى تسمع 3 صفارات. لإعادتها للعمل، وصّلها بالشاحن مرة أخرى.
+            </li>
+            <li>
+              <strong>أولوية التنبيهات:</strong> تظهر <strong>الإنذارات (Alarms)</strong> أولاً، ثم <strong>التنبيهات (Alerts)</strong>، ثم <strong>التذكيرات (Reminders)</strong>.
+            </li>
+            <li>
+              <strong>التحقق من الأداء السليم (4 علامات عند التوصيل بـ USB):</strong> صوت تنبيه + ضوء أخضر (LED) حول الزر العلوي + اهتزاز + ظهور رمز البرق (⚡) على البطارية.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--tandem-navy); margin-bottom:10px;">الموزع المعتمد والدعم الفني (المملكة العربية السعودية)</h3>
+          <ul class="info-list">
+            <li><strong>الشركة:</strong> VitalAire Arabia</li>
+            <li><strong>العنوان:</strong> 4063 شارع الأمير فواز بن عبدالعزيز، حي الربوة، الرياض 12813، المملكة العربية السعودية</li>
+            <li><strong>الرقم الموحد:</strong> <a href="tel:920023202">9200 23202</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:vitalairesa.contactus@airliquide.com">vitalairesa.contactus@airliquide.com</a></li>
+            <li><strong>الموقع الإلكتروني:</strong> <a href="https://www.vitalaire.com.sa" target="_blank" rel="noopener noreferrer">www.vitalaire.com.sa</a></li>
+          </ul>
+
+          <div style="margin-top:16px;">
+            <h4 style="color:var(--tandem-navy); margin-bottom:8px;">أسئلة شائعة سريعة</h4>
+            <details class="faq-item">
+              <summary>ماذا يعني ظهور ثلاث شرطات (---) بدل قراءة المستشعر؟</summary>
+              <p>يعني وجود قراءة مستشعر غير معروفة (Unknown Sensor Reading)؛ لا تقم بإدخال معايرة عند ظهورها وانتظر عودة القراءة أو راجع التنبيهات.</p>
+            </details>
+            <details class="faq-item">
+              <summary>لماذا يظهر تقدير مثل (+180 u) عند تعبئة الخزان ثم يتغير لاحقاً؟</summary>
+              <p>عند التعبئة الأولية يعرض النظام تقديراً تقريبياً لكمية الإنسولين في الخزان، وبعد توصيل 10 وحدات يتم عرض القراءة الرقمية الفعلية.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>منصة t:slim X2™ و Basal-IQ™</h4>
+        <p>مرجع تثقيفي مبسط يجمع الرموز، الحدود التشغيلية، وإرشادات الاستخدام الآمن للمرضى والأسر.</p>
+      </div>
+      <div>
+        <h4>روابط ومنصات رسمية</h4>
+        <p>منصة التقارير: <a href="https://source.tandemdiabetes.com" target="_blank" rel="noopener noreferrer">source.tandemdiabetes.com</a></p>
+        <p>الوكيل في السعودية: <a href="https://www.vitalaire.com.sa" target="_blank" rel="noopener noreferrer">www.vitalaire.com.sa</a></p>
+      </div>
+      <div>
+        <h4>الدعم في السعودية (VitalAire Arabia)</h4>
+        <p>الرياض - حي الربوة، 4063 شارع الأمير فواز بن عبدالعزيز</p>
+        <p>هاتف: <a href="tel:920023202">9200 23202</a> | بريد: <a href="mailto:vitalairesa.contactus@airliquide.com">vitalairesa.contactus@airliquide.com</a></p>
+      </div>
+    </div>
+    <div class="disclaimer-note">
+      تنويه تثقيفي: هذا الموقع مخصص للتوعية والتدريب العملي ولا يغني عن الاستشارة الطبية المباشرة أو خطة العلاج المعتمدة من الفريق الطبي المعالج.
+    </div>
+  </footer>
+
+  <script>
+    const SYMBOLS_DATA = [
+      { sym: "80% + ⚡", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "نسبة شحن البطارية المتبقية (تنخفض 5% ثم 1% دون 5%)، ورمز البرق (⚡) يدل على أن المضخة قيد الشحن." },
+      { sym: "235 u / +180 u", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "كمية الإنسولين المتبقية في الخزان؛ تظهر التقديرات (+40u, +60u, +120u, +180u, +240u) عند التعبئة ثم الرقم الفعلي بعد توصيل 10 وحدات." },
+      { sym: "B", cls: "sym-green", cat: "screen", catLabel: "الشاشة والحالة", desc: "معدل الإنسولين القاعدي (Basal) مبرمج ويتم توصيله حالياً." },
+      { sym: "T (برتقالي)", cls: "sym-orange", cat: "screen", catLabel: "الشاشة والحالة", desc: "معدل قاعدي مؤقت (Temp Rate) نشط حالياً." },
+      { sym: "0", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "معدل قاعدي بمقدار 0 وحدة/ساعة (0 u/hr) نشط حالياً." },
+      { sym: "T (أحمر)", cls: "sym-red", cat: "screen", catLabel: "الشاشة والحالة", desc: "معدل قاعدي مؤقت بمقدار 0 وحدة/ساعة (0 u/hr) نشط حالياً." },
+      { sym: "! (أحمر)", cls: "sym-red", cat: "screen", catLabel: "الشاشة والحالة", desc: "يوجد تذكير (Reminder) أو تنبيه (Alert) أو خطأ أو إنذار نشط في النظام." },
+      { sym: "S", cls: "sym-red", cat: "screen", catLabel: "الشاشة والحالة", desc: "تقنية Basal-IQ™ نشطة وقد تم تعليق (إيقاف) جميع توصيلات الإنسولين مؤقتاً." },
+      { sym: "🔒 قفل", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "تفعيل رمز الحماية (Security PIN / Feature Lock) لمنع الضغط غير المقصود على الشاشة أو الأزرار." },
+      { sym: "📶 Bluetooth®", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "تقنية البلوتوث مفعّلة للاتصال مع الجهاز المتوافق." },
+      { sym: "✔ X OK ← +", cls: "", cat: "screen", catLabel: "الشاشة والحالة", desc: "أزرار التنقل والتأكيد: قبول/متابعة (✔)، إلغاء/رفض (X)، تأكيد (OK)، رجوع (←)، إضافة عنصر/جمع الكربوهيدرات (+)." },
+
+      { sym: "▼ (أبيض)", cls: "sym-green", cat: "cgm", catLabel: "مستشعر CGM", desc: "جلسة المستشعر نشطة وجهاز الإرسال (Transmitter) يتواصل مع المضخة بنجاح." },
+      { sym: "▼ (رمادي)", cls: "", cat: "cgm", catLabel: "مستشعر CGM", desc: "جلسة المستشعر نشطة ولكن لا يوجد اتصال حالياً بين جهاز الإرسال والمضخة (أكثر من 6 أمتار أو وجود عائق)." },
+      { sym: "قطرتا دم", cls: "sym-red", cat: "cgm", catLabel: "مستشعر CGM", desc: "مطلوب معايرة بدء تشغيل المستشعر (إدخال قراءتين من جهاز قياس سكر الدم)." },
+      { sym: "قطرة دم واحدة", cls: "sym-orange", cat: "cgm", catLabel: "مستشعر CGM", desc: "مطلوب معايرة دورية للمستشعر." },
+      { sym: "مؤشر التسخين (4 مراحل)", cls: "", cat: "cgm", catLabel: "مستشعر CGM", desc: "يوضح تقدم فترة تسخين المستشعر ومدتها ساعتان (0–30 دقيقة، 31–60، 61–90، 91–119 دقيقة)." },
+      { sym: "---", cls: "sym-orange", cat: "cgm", catLabel: "مستشعر CGM", desc: "قراءة مستشعر غير معروفة (Unknown Sensor Reading)؛ لا تقم بالمعايرة عند ظهورها." },
+      { sym: "خطأ CGM", cls: "sym-red", cat: "cgm", catLabel: "مستشعر CGM", desc: "توقفت جلسة المستشعر بسبب خطأ في جهاز الإرسال أو انتهاء/فشل المستشعر." },
+
+      { sym: "ومضة خضراء / 30ث", cls: "sym-green", cat: "led", catLabel: "LED والألوان", desc: "مؤشر LED: المضخة تعمل بشكل طبيعي." },
+      { sym: "3 ومضات خضراء / 30ث", cls: "sym-green", cat: "led", catLabel: "LED والألوان", desc: "مؤشر LED: المضخة قيد الشحن." },
+      { sym: "ومضة صفراء / 30ث", cls: "sym-orange", cat: "led", catLabel: "LED والألوان", desc: "مؤشر LED: يوجد تنبيه (Alert) أو تذكير (Reminder)." },
+      { sym: "ومضة حمراء / 30ث", cls: "sym-red", cat: "led", catLabel: "LED والألوان", desc: "مؤشر LED: يوجد إنذار (Alarm) أو خلل (Malfunction)." },
+      { sym: "تظليل برتقالي", cls: "sym-orange", cat: "led", catLabel: "LED والألوان", desc: "يظهر عند تعديل الإعدادات لمراجعتها قبل الحفظ النهائي." },
+      { sym: "تظليل أحمر بالرسم", cls: "sym-red", cat: "led", catLabel: "LED والألوان", desc: "يشير في الرسم البياني لـ CGM إلى أن تقنية Basal-IQ™ نشطة أو كانت نشطة خلال هذه الفترة." },
+
+      { sym: "أخضر / برتقالي / أحمر", cls: "", cat: "source", catLabel: "Tandem Source™", desc: "ألوان النطاقات في اليوميات: أخضر = ضمن النطاق المستهدف، برتقالي = مرتفع، أحمر = منخفض." },
+      { sym: "Zzz", cls: "", cat: "source", catLabel: "Tandem Source™", desc: "يشير إلى فترة نوم مفعلة في السجل اليومي." },
+      { sym: "أيقونة التمرين", cls: "", cat: "source", catLabel: "Tandem Source™", desc: "تشير إلى فترة تمرين رياضي مفعلة في السجل اليومي." },
+      { sym: "أحداث الإنسولين", cls: "", cat: "source", catLabel: "Tandem Source™", desc: "رموز مستقلة للجرعة الغذائية (تظهر دائماً مع أيقونة الكربوهيدرات)، التصحيحية، الممتدة، السريعة، المتجاوزة، التعليق (0u/hr)، وتغيير الخزان/الأنبوب/القنية." }
+    ];
+
+    let activeCategory = "all";
+
+    function filterSymbols(category, btnEl) {
+      activeCategory = category;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderSymbols();
+    }
+
+    function renderSymbols() {
+      const searchEl = document.getElementById("symbolSearch");
+      const tbody = document.getElementById("symbolsTableBody");
+      if (!tbody) return;
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const filtered = SYMBOLS_DATA.filter((item) => {
+        const matchCat = activeCategory === "all" || item.cat === activeCategory;
+        const matchText = !q || item.sym.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.catLabel.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:20px;">لا توجد نتائج مطابقة لبحثك.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item) => `
+        <tr>
+          <td><span class="sym-badge ${item.cls}">${item.sym}</span></td>
+          <td><span class="cat-pill">${item.catLabel}</span></td>
+          <td>${item.desc}</td>
+        </tr>
+      `).join("");
+    }
+
+    function convertFromMmol() {
+      const mmolEl = document.getElementById("convMmol");
+      const mgdlEl = document.getElementById("convMgdl");
+      if (!mmolEl || !mgdlEl) return;
+      const val = parseFloat(mmolEl.value);
+      if (Number.isFinite(val)) {
+        mgdlEl.value = String(Math.round(val * 18.0182));
+      }
+    }
+
+    function convertFromMgdl() {
+      const mmolEl = document.getElementById("convMmol");
+      const mgdlEl = document.getElementById("convMgdl");
+      if (!mmolEl || !mgdlEl) return;
+      const val = parseFloat(mgdlEl.value);
+      if (Number.isFinite(val)) {
+        mmolEl.value = (val / 18.0182).toFixed(1);
+      }
+    }
+
+    function syncBgDefaults() {
+      const modeEl = document.getElementById("unitMode");
+      const curEl = document.getElementById("currentBg");
+      const tgtEl = document.getElementById("targetBg");
+      const isfEl = document.getElementById("isfValue");
+      if (!modeEl || !curEl || !tgtEl || !isfEl) return;
+      if (modeEl.value === "mmol") {
+        curEl.value = "10.0";
+        curEl.step = "0.1";
+        tgtEl.value = "6.1";
+        tgtEl.step = "0.1";
+        isfEl.value = "2.8";
+        isfEl.step = "0.1";
+      } else {
+        curEl.value = "180";
+        curEl.step = "1";
+        tgtEl.value = "110";
+        tgtEl.step = "1";
+        isfEl.value = "50";
+        isfEl.step = "1";
+      }
+      calculateBolus();
+    }
+
+    function calculateBolus() {
+      const carbs = Math.max(0, parseFloat(document.getElementById("carbGrams")?.value) || 0);
+      const icr = Math.max(0.1, parseFloat(document.getElementById("icrValue")?.value) || 1);
+      const curBg = parseFloat(document.getElementById("currentBg")?.value) || 0;
+      const tgtBg = parseFloat(document.getElementById("targetBg")?.value) || 0;
+      const isf = Math.max(0.1, parseFloat(document.getElementById("isfValue")?.value) || 1);
+      const iob = Math.max(0, parseFloat(document.getElementById("activeInsulin")?.value) || 0);
+      const cap = Math.min(25, Math.max(0.05, parseFloat(document.getElementById("maxBolusCap")?.value) || 10));
+
+      const foodUnits = carbs / icr;
+      const rawCorr = (curBg - tgtBg) / isf;
+      const netCorr = Math.max(0, rawCorr - iob);
+      let total = Math.max(0, foodUnits + netCorr);
+
+      let note = "تنبيه: هذه حاسبة تعليمية وتوضيحية، ويجب الالتزام بالإعدادات المعتمدة من طبيبك المعالج ومراجعة جرعة التصحيح عند استخدام تقنية Basal-IQ™.";
+      if (total > cap) {
+        note = `ملاحظة: الناتج (${total.toFixed(2)} u) تجاوز الحد الأقصى المحدد للجرعة الواحدة (${cap.toFixed(2)} u)؛ يتم تقييده بالحد الأقصى عند البرمجة.`;
+        total = cap;
+      }
+
+      const resFood = document.getElementById("resFood");
+      const resCorr = document.getElementById("resCorr");
+      const resTotal = document.getElementById("resTotal");
+      const resNote = document.getElementById("resNote");
+      if (resFood) resFood.textContent = `${foodUnits.toFixed(2)} u`;
+      if (resCorr) resCorr.textContent = `${netCorr.toFixed(2)} u`;
+      if (resTotal) resTotal.textContent = `${total.toFixed(2)} u`;
+      if (resNote) resNote.textContent = note;
+    }
+
+    function resetBolus() {
+      const carbEl = document.getElementById("carbGrams");
+      const icrEl = document.getElementById("icrValue");
+      const modeEl = document.getElementById("unitMode");
+      const iobEl = document.getElementById("activeInsulin");
+      const capEl = document.getElementById("maxBolusCap");
+      if (carbEl) carbEl.value = "45";
+      if (icrEl) icrEl.value = "10";
+      if (modeEl) modeEl.value = "mmol";
+      if (iobEl) iobEl.value = "0";
+      if (capEl) capEl.value = "10";
+      syncBgDefaults();
+    }
+
+    function calcFill() {
+      const len = document.getElementById("tubingLen")?.value || "80";
+      const desired = Math.max(0, parseFloat(document.getElementById("desiredUnits")?.value) || 0);
+
+      let tubingText = "20–25 u";
+      if (len === "60") tubingText = "15–20 u";
+      if (len === "110") tubingText = "25–30 u";
+
+      const tubingOut = document.getElementById("fillTubingOut");
+      const syringeOut = document.getElementById("fillSyringeOut");
+      if (tubingOut) tubingOut.textContent = tubingText;
+      if (syringeOut) syringeOut.textContent = `${Math.round(desired + 45)} u`;
+    }
+
+    const navAnchors = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("main section[id]");
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 110;
+        if (window.scrollY >= top) currentId = sec.id;
+      });
+      if (currentId) {
+        navAnchors.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+        });
+      }
+    }, { passive: true });
+
+    renderSymbols();
+    calculateBolus();
+    calcFill();
+  </script>
+</body>
+</html>
